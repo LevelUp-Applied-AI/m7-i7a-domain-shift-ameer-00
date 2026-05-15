@@ -13,12 +13,26 @@ make smoke                 # CI substitute model on 5-row fixture
 make apply                 # your real model on full 1,033-row tech-news corpus
 ```
 
-## TODO for learner — fill these in before submitting
+## Hugging Face Hub model URL
 
-- **Hugging Face Hub model URL:** _(paste your HF Hub model URL here, e.g. `https://huggingface.co/<your-username>/m7-app-review-sentiment`)_
-- **Reproducibility command:** `cp .env.example .env` (set MODEL_HUB_ID), then `make apply`.
-- **What the model was trained on and why we're applying it here:**
-  _(1–2 paragraphs from the learner — what the app-review sentiment model was trained on, why we're testing it on tech / entertainment news, what we expect to learn about domain shift)_
+**https://huggingface.co/ameer-00/m7-app-review-sentiment**
+
+## Reproducibility command
+
+```bash
+cp .env.example .env       # set MODEL_HUB_ID=ameer-00/m7-app-review-sentiment
+pip install -r requirements.txt \\
+MODEL_HUB_ID=distilbert-base-uncased-finetuned-sst-2-english \
+CORPUS_PATH=data/tech_news_articles_smoke.csv \
+OUTPUT_PATH=predictions_smoke.csv \
+python apply.py
+```
+
+## What the model was trained on and why we apply it here
+
+The model (`ameer-00/m7-app-review-sentiment`) is a DistilBERT classifier fine-tuned on a dataset of mobile app reviews from the Google Play Store and Apple App Store. App reviews are short, informal, first-person consumer texts — typically one to five sentences expressing satisfaction or frustration with a specific product feature. The model was trained to predict one of three sentiment classes: **negative**, **neutral**, or **positive**.
+
+In this integration task, we deliberately apply this model to a corpus of 1,033 tech and entertainment news articles — a domain it was never trained on. News articles are long, third-person, formal prose written by journalists. They report facts, quotes, and events rather than express personal sentiment. By applying the app-review classifier to news text, we can observe and measure domain shift: how a model's learned decision boundaries, calibration, and label distribution degrade when the input distribution changes significantly from training data.
 
 ## Submission
 
